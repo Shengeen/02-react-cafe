@@ -16,15 +16,18 @@ export default function App() {
   const [votes, setVotes] = useState<Votes>(initialVotes);
 
   const totalVotes = votes.good + votes.neutral + votes.bad;
+  const positiveRate = totalVotes
+    ? Math.round((votes.good / totalVotes) * 100)
+    : 0;
 
-  const handleVote = (vote: VoteType) => {
+  const handleVote = (type: VoteType) => {
     setVotes((prevVotes) => ({
       ...prevVotes,
-      [vote]: prevVotes[vote] + 1,
+      [type]: prevVotes[type] + 1,
     }));
   };
 
-  const handleReset = () => {
+  const resetVotes = () => {
     setVotes(initialVotes);
   };
 
@@ -33,13 +36,17 @@ export default function App() {
       <CafeInfo />
       <VoteOptions
         onVote={handleVote}
-        onReset={handleReset}
+        onReset={resetVotes}
         canReset={totalVotes > 0}
       />
       {totalVotes > 0 ? (
-        <VoteStats votes={votes} />
+        <VoteStats
+          votes={votes}
+          totalVotes={totalVotes}
+          positiveRate={positiveRate}
+        />
       ) : (
-        <Notification message="No votes yet. Be the first to leave a review!" />
+        <Notification />
       )}
     </main>
   );
