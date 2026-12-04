@@ -3,14 +3,17 @@ import css from "./VoteStats.module.css";
 
 interface VoteStatsProps {
   votes: Votes;
+  totalVotes: number;
+  positiveRate: number;
 }
 
-export default function VoteStats({ votes }: VoteStatsProps) {
-  const totalVotes = votes.good + votes.neutral + votes.bad;
-  const positivePercentage = Math.round((votes.good / totalVotes) * 100);
-
+export default function VoteStats({
+  votes,
+  totalVotes,
+  positiveRate,
+}: VoteStatsProps) {
   return (
-    <section className={css.container}>
+    <div className={css.container}>
       <p className={css.stat}>
         Good: <strong>{votes.good}</strong>
       </p>
@@ -24,8 +27,8 @@ export default function VoteStats({ votes }: VoteStatsProps) {
         Total: <strong>{totalVotes}</strong>
       </p>
       <p className={css.stat}>
-        Positive: <strong>{positivePercentage}%</strong>
+        Positive: <strong>{positiveRate}%</strong>
       </p>
-    </section>
+    </div>
   );
 }
